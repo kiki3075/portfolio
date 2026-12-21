@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moje Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Portfolio</div>
+            <ul class="nav-links">
+                <li><a href="#home">Domov</a></li>
+                <li><a href="#about">O mne</a></li>
+                <li><a href="#skills">Zručnosti</a></li>
+                <li><a href="#projects">Projekty</a></li>
+                <li><a href="#contact">Kontakt</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" title="Prepnúť tému">🌙</button>
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p class="greeting">Ahoj, som</p>
+            <h1 class="name">[Vaše Meno]</h1>
+            <h2 class="role">Web Developer &amp; Tvorca</h2>
+            <p class="tagline">Tvorím moderné webové stránky, e-shopy a aplikácie.</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">Moje projekty</a>
+                <a href="#contact" class="btn btn-secondary">Kontaktujte ma</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="avatar">👨‍💻</div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <h2 class="section-title">O mne</h2>
+        <div class="about-content">
+            <div class="about-text fade-in">
+                <p>Som vášnivý tvorca, ktorý sa zaujíma o moderné webové technológie. Rád budujem veci, ktoré nielen dobre vyzerajú, ale aj fungujú.</p>
+                <p>Vždy sa učím niečo nové a hľadám spôsoby, ako zlepšiť používateľský zážitok.</p>
+            </div>
+            <div class="stats fade-in">
+                <div class="stat"><h3>3+</h3><p>Roky praxe</p></div>
+                <div class="stat"><h3>10+</h3><p>Projektov</p></div>
+                <div class="stat"><h3>100%</h3><p>Odovzdanie</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section alt">
+        <h2 class="section-title">Zručnosti</h2>
+        <div class="skills-grid">
+            <div class="skill-card fade-in"><span class="icon">🌐</span><h3>HTML5</h3><p>Sémantický a čistý kód</p></div>
+            <div class="skill-card fade-in"><span class="icon">🎨</span><h3>CSS3</h3><p>Responzívny dizajn</p></div>
+            <div class="skill-card fade-in"><span class="icon">⚡</span><h3>JavaScript</h3><p>Interaktivita a funkcie</p></div>
+            <div class="skill-card fade-in"><span class="icon">🔧</span><h3>Git &amp; GitHub</h3><p>Verzionovanie kódu</p></div>
+            <div class="skill-card fade-in"><span class="icon">🤖</span><h3>AI nástroje</h3><p>Qwen, Copilot, automatizácia</p></div>
+            <div class="skill-card fade-in"><span class="icon">🚀</span><h3>CI/CD</h3><p>Automatické nasadzovanie</p></div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <h2 class="section-title">Projekty</h2>
+        <div class="projects-grid">
+            <div class="project-card fade-in">
+                <div class="project-img">🛒</div>
+                <h3>E-shop</h3>
+                <p>Jednoduchý e-shop s košíkom a produktmi.</p>
+                <a href="https://kiki3075.github.io/moja-stranka/" target="_blank" class="project-link">Pozrieť →</a>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-img">📊</div>
+                <h3>Dashboard</h3>
+                <p>Interaktívny dashboard s grafmi.</p>
+                <a href="#" class="project-link">Čoskoro →</a>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-img">📝</div>
+                <h3>Blog</h3>
+                <p>Moderný blog s článkami.</p>
+                <a href="#" class="project-link">Čoskoro →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section alt">
+        <h2 class="section-title">Kontakt</h2>
+        <form class="contact-form" id="contact-form">
+            <div class="form-row">
+                <input type="text" placeholder="Vaše meno" required>
+                <input type="email" placeholder="Váš email" required>
+            </div>
+            <textarea placeholder="Vaša správa" rows="5" required></textarea>
+            <button type="submit" class="btn btn-primary">Odoslať správu</button>
+            <p id="form-status"></p>
+        </form>
+        <div class="socials">
+            <a href="#" title="GitHub">🐙</a>
+            <a href="#" title="LinkedIn">💼</a>
+            <a href="#" title="Email">✉️</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 [Vaše Meno] | Vyrobené s ❤️</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
