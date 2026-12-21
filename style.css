@@ -98,9 +98,49 @@ img { max-width: 100%; display: block; }
 input, textarea { width: 100%; padding: 0.9rem; background: var(--card); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: inherit; font-size: 1rem; }
 input:focus, textarea:focus { outline: none; border-color: var(--accent); }
 #form-status { text-align: center; color: var(--accent); font-weight: 600; min-height: 1.5rem; }
-.socials { display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; font-size: 2rem; }
-.socials a { text-decoration: none; transition: transform 0.2s; display: inline-block; }
-.socials a:hover { transform: scale(1.2); }
+.socials { display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; }
+.socials a {
+    text-decoration: none;
+    transition: transform 0.2s, color 0.2s, background 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+.socials a:hover { transform: translateY(-4px) scale(1.08); color: #fff; background: var(--accent); border-color: var(--accent); }
+
+/* ===== ŠÍPKA SPÄŤ HORE (návrat na úvod) ===== */
+.back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+    transition: opacity 0.3s, transform 0.3s, visibility 0.3s, background 0.2s;
+    z-index: 999;
+}
+.back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { filter: brightness(1.15); transform: translateY(-3px); }
+@media (max-width: 768px) {
+    .back-to-top { bottom: 1.25rem; right: 1.25rem; width: 46px; height: 46px; }
+}
 
 /* ===== FOOTER ===== */
 footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--text-muted); }
