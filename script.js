@@ -75,3 +75,17 @@ document.getElementById('contact-form').addEventListener('submit', (e) => {
         status.textContent = '';
     }, 4000);
 });
+
+// ŠÍPKA SPÄŤ HORE – zjaví sa po odscrollovaní, klikom sa vráti na úvod
+const backToTop = document.getElementById('back-to-top');
+
+function toggleBackToTop() {
+    backToTop.classList.toggle('show', window.scrollY > 300);
+}
+
+window.addEventListener('scroll', toggleBackToTop, { passive: true });
+toggleBackToTop();
+
+backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+});
