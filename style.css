@@ -156,8 +156,55 @@ select { cursor: pointer; appearance: none; -webkit-appearance: none; background
 }
 .back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
 .back-to-top:hover { filter: brightness(1.15); transform: translateY(-3px); }
+.back-to-top svg { animation: arrow-bounce 1.2s ease-in-out infinite; }
+@keyframes arrow-bounce {
+    0%, 100% { transform: translateY(2px); }
+    50% { transform: translateY(-4px); }
+}
 @media (max-width: 768px) {
     .back-to-top { bottom: 1.25rem; right: 1.25rem; width: 46px; height: 46px; }
+}
+
+/* ===== COOKIE LIŠTA ===== */
+.cookie-banner {
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1200;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    padding: 1.25rem;
+}
+.cookie-banner[hidden] { display: none; }
+.cookie-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+.cookie-content h2 { font-size: 1.15rem; margin-bottom: 0.25rem; }
+.cookie-content p { color: var(--text-muted); }
+.cookie-actions { display: flex; gap: 0.75rem; flex-shrink: 0; }
+.cookie-btn {
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+.cookie-btn:hover { border-color: var(--accent); }
+.cookie-accept { background: var(--accent); color: #fff; border-color: var(--accent); }
+@media (max-width: 640px) {
+    .cookie-content { align-items: flex-start; flex-direction: column; }
+    .cookie-actions { width: 100%; flex-direction: column; }
+    .cookie-btn { width: 100%; }
 }
 
 /* ===== FOOTER ===== */
@@ -175,6 +222,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .fade-in { opacity: 1; transform: none; }
+    .back-to-top svg { animation: none; }
 }
 
 /* ===== RESPONSIVE ===== */

@@ -69,40 +69,11 @@ if (reduceMotion) {
 document.getElementById('contact-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const status = document.getElementById('form-status');
-    const subject = document.getElementById('subject').value;
-    const prefix = subject ? ` [${subject}]` : '';
-    status.textContent = `✓ Ďakujem! Správa${prefix} bola odoslaná.`;
+    status.textContent = '✓ Ďakujem! Správa bola odoslaná.';
     e.target.reset();
     setTimeout(() => {
         status.textContent = '';
     }, 4000);
-});
-
-// PREPÍNAČ MOŽNOSTÍ KONTAKTU – formulár (písanie správy) / rýchle odkazy
-const tabForm = document.getElementById('tab-form');
-const tabLinks = document.getElementById('tab-links');
-const panelForm = document.getElementById('panel-form');
-const panelLinks = document.getElementById('panel-links');
-
-function switchTab(showLinks) {
-    tabForm.classList.toggle('active', !showLinks);
-    tabLinks.classList.toggle('active', showLinks);
-    tabForm.setAttribute('aria-selected', String(!showLinks));
-    tabLinks.setAttribute('aria-selected', String(showLinks));
-    panelForm.hidden = showLinks;
-    panelLinks.hidden = !showLinks;
-}
-
-tabForm.addEventListener('click', () => switchTab(false));
-tabLinks.addEventListener('click', () => switchTab(true));
-
-// Prepínanie tabov klávesnicou (šípky v rámci tablist)
-document.querySelector('.contact-tabs').addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-        const showLinks = e.key === 'ArrowRight';
-        switchTab(showLinks);
-        (showLinks ? tabLinks : tabForm).focus();
-    }
 });
 
 // ŠÍPKA SPÄŤ HORE – zjaví sa po odscrollovaní, klikom sa vráti na úvod
@@ -118,3 +89,29 @@ toggleBackToTop();
 backToTop.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
 });
+
+// COOKIE SÚHLAS
+const cookieBanner = document.getElementById('cookie-banner');
+const cookieAccept = document.getElementById('cookie-accept');
+const cookieReject = document.getElementById('cookie-reject');
+const cookieName = 'cookie_consent';
+
+function getCookie(name) {
+    const prefix = `${name}=`;
+    const cookie = document.cookie
+        .split('; ')
+        .find((item) => item.startsWith(prefix));
+    return cookie ? cookie.slice(prefix.length) : null;
+}
+
+function setCookieConsent(value) {
+    document.cookie = `${cookieName}=${value}; max-age=31536000; path=/; SameSite=Lax`;
+    cookieBanner.hidden = true;
+}
+
+if (!getCookie(cookieName)) {
+    cookieBanner.hidden = false;
+}
+
+cookieAccept.addEventListener('click', () => setCookieConsent('accepted'));
+cookieReject.addEventListener('click', () => setCookieConsent('rejected'));
