@@ -39,6 +39,31 @@ img { max-width: 100%; display: block; }
 .nav-links a { color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.2s; }
 .nav-links a:hover { color: var(--accent); }
 .nav-actions { display: flex; align-items: center; gap: 1rem; }
+.draggable-rocket {
+    position: fixed;
+    z-index: 1100;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--card);
+    font-size: 1.45rem;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transition: box-shadow 0.2s, background 0.2s;
+}
+.draggable-rocket:hover { box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35); }
+.draggable-rocket.dragging { cursor: grabbing; box-shadow: 0 8px 24px rgba(139, 92, 246, 0.5); }
+.draggable-rocket span {
+    display: block;
+    animation: rocket-float 1.4s ease-in-out infinite;
+}
+@keyframes rocket-float {
+    0%, 100% { transform: translateY(2px) rotate(-4deg); }
+    50% { transform: translateY(-4px) rotate(4deg); }
+}
 #theme-toggle { background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 1.2rem; padding: 0.4rem 0.7rem; border-radius: 50%; cursor: pointer; }
 .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; background: none; border: none; padding: 0.25rem; }
 .hamburger span { width: 25px; height: 3px; background: var(--text); border-radius: 2px; }
@@ -223,6 +248,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .fade-in { opacity: 1; transform: none; }
     .back-to-top svg { animation: none; }
+    .draggable-rocket span { animation: none; }
 }
 
 /* ===== RESPONSIVE ===== */

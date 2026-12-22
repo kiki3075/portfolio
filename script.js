@@ -38,6 +38,77 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') setMenu(false);
 });
 
+// POHYBLIVÁ RAKETA – presúvanie myšou, dotykom alebo klávesnicou
+const rocket = document.getElementById('draggable-rocket');
+let rocketOffsetX = 0;
+let rocketOffsetY = 0;
+
+function placeRocket() {
+    const rect = rocket.getBoundingClientRect();
+    rocket.style.left = `${rect.left}px`;
+    rocket.style.top = `${rect.top}px`;
+}
+
+function keepRocketInViewport() {
+    const rect = rocket.getBoundingClientRect();
+    const maxX = window.innerWidth - rect.width;
+    const maxY = window.innerHeight - rect.height;
+    rocket.style.left = `${Math.max(0, Math.min(rect.left, maxX))}px`;
+    rocket.style.top = `${Math.max(0, Math.min(rect.top, maxY))}px`;
+}
+
+placeRocket();
+
+rocket.addEventListener('pointerdown', (event) => {
+    const rect = rocket.getBoundingClientRect();
+    rocketOffsetX = event.clientX - rect.left;
+    rocketOffsetY = event.clientY - rect.top;
+    rocket.classList.add('dragging');
+    rocket.setPointerCapture(event.pointerId);
+});
+
+rocket.addEventListener('pointermove', (event) => {
+    if (!rocket.hasPointerCapture(event.pointerId)) return;
+
+    const rect = rocket.getBoundingClientRect();
+    const maxX = window.innerWidth - rect.width;
+    const maxY = window.innerHeight - rect.height;
+    const left = event.clientX - rocketOffsetX;
+    const top = event.clientY - rocketOffsetY;
+
+    rocket.style.left = `${Math.max(0, Math.min(left, maxX))}px`;
+    rocket.style.top = `${Math.max(0, Math.min(top, maxY))}px`;
+});
+
+rocket.addEventListener('pointerup', (event) => {
+    rocket.classList.remove('dragging');
+    rocket.releasePointerCapture(event.pointerId);
+});
+
+rocket.addEventListener('pointercancel', () => {
+    rocket.classList.remove('dragging');
+});
+
+rocket.addEventListener('keydown', (event) => {
+    const step = event.shiftKey ? 30 : 10;
+    const rect = rocket.getBoundingClientRect();
+    const directions = {
+        ArrowLeft: [rect.left - step, rect.top],
+        ArrowRight: [rect.left + step, rect.top],
+        ArrowUp: [rect.left, rect.top - step],
+        ArrowDown: [rect.left, rect.top + step],
+    };
+
+    if (!directions[event.key]) return;
+
+    event.preventDefault();
+    const [left, top] = directions[event.key];
+    rocket.style.left = `${Math.max(0, Math.min(left, window.innerWidth - rect.width))}px`;
+    rocket.style.top = `${Math.max(0, Math.min(top, window.innerHeight - rect.height))}px`;
+});
+
+window.addEventListener('resize', keepRocketInViewport);
+
 // FADE-IN ANIMÁCIE pri scrollovaní
 if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
