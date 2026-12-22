@@ -42,6 +42,10 @@ document.addEventListener('keydown', (e) => {
 const rocket = document.getElementById('draggable-rocket');
 let rocketOffsetX = 0;
 let rocketOffsetY = 0;
+let rocketVelocityX = 110;
+let rocketVelocityY = 75;
+let rocketAutoResumeAt = 0;
+let lastRocketFrame = 0;
 
 function placeRocket() {
     const rect = rocket.getBoundingClientRect();
@@ -59,11 +63,38 @@ function keepRocketInViewport() {
 
 placeRocket();
 
+function flyRocket(timestamp) {
+    if (!reduceMotion && timestamp >= rocketAutoResumeAt && !rocket.classList.contains('dragging')) {
+        const deltaSeconds = lastRocketFrame ? Math.min((timestamp - lastRocketFrame) / 1000, 0.05) : 0;
+        const rect = rocket.getBoundingClientRect();
+        const maxX = window.innerWidth - rect.width;
+        const maxY = window.innerHeight - rect.height;
+        let left = rect.left + rocketVelocityX * deltaSeconds;
+        let top = rect.top + rocketVelocityY * deltaSeconds;
+
+        if (left <= 0 || left >= maxX) {
+            rocketVelocityX *= -1;
+            left = Math.max(0, Math.min(left, maxX));
+        }
+        if (top <= 0 || top >= maxY) {
+            rocketVelocityY *= -1;
+            top = Math.max(0, Math.min(top, maxY));
+        }
+
+        rocket.style.left = `${left}px`;
+        rocket.style.top = `${top}px`;
+    }
+
+    lastRocketFrame = timestamp;
+    requestAnimationFrame(flyRocket);
+}
+
 rocket.addEventListener('pointerdown', (event) => {
     const rect = rocket.getBoundingClientRect();
     rocketOffsetX = event.clientX - rect.left;
     rocketOffsetY = event.clientY - rect.top;
     rocket.classList.add('dragging');
+    rocketAutoResumeAt = Infinity;
     rocket.setPointerCapture(event.pointerId);
 });
 
@@ -82,11 +113,13 @@ rocket.addEventListener('pointermove', (event) => {
 
 rocket.addEventListener('pointerup', (event) => {
     rocket.classList.remove('dragging');
+    rocketAutoResumeAt = performance.now() + 1000;
     rocket.releasePointerCapture(event.pointerId);
 });
 
 rocket.addEventListener('pointercancel', () => {
     rocket.classList.remove('dragging');
+    rocketAutoResumeAt = performance.now() + 1000;
 });
 
 rocket.addEventListener('keydown', (event) => {
@@ -102,12 +135,14 @@ rocket.addEventListener('keydown', (event) => {
     if (!directions[event.key]) return;
 
     event.preventDefault();
+    rocketAutoResumeAt = performance.now() + 1000;
     const [left, top] = directions[event.key];
     rocket.style.left = `${Math.max(0, Math.min(left, window.innerWidth - rect.width))}px`;
     rocket.style.top = `${Math.max(0, Math.min(top, window.innerHeight - rect.height))}px`;
 });
 
 window.addEventListener('resize', keepRocketInViewport);
+requestAnimationFrame(flyRocket);
 
 // FADE-IN ANIMÁCIE pri scrollovaní
 if ('IntersectionObserver' in window) {
