@@ -22,7 +22,9 @@
                 <li><a href="#home">Domov</a></li>
                 <li><a href="#about">O mne</a></li>
                 <li><a href="#skills">Zručnosti</a></li>
+                <li><a href="#experience">Skúsenosti</a></li>
                 <li><a href="#projects">Projekty</a></li>
+                <li><a href="#references">Referencie</a></li>
                 <li><a href="#contact">Kontakt</a></li>
             </ul>
             <div class="nav-actions">
@@ -44,6 +46,7 @@
             <div class="cta-buttons">
                 <a href="#projects" class="btn btn-primary">Moje projekty</a>
                 <a href="#contact" class="btn btn-secondary">Kontaktujte ma</a>
+                <a href="cv.html" class="btn btn-secondary" download="Peter-Kerekes-CV.html">Stiahnuť CV</a>
             </div>
         </div>
         <div class="hero-visual">
@@ -93,6 +96,33 @@
             </div>
         </section>
 
+        <section id="experience" class="section">
+            <h2 class="section-title">Pracovné skúsenosti</h2>
+            <div class="timeline">
+                <article class="timeline-item fade-in">
+                    <span class="timeline-date">2024 – súčasnosť</span>
+                    <div>
+                        <h3>Web Developer</h3>
+                        <p>Vývoj moderných responzívnych stránok, e-shopov a jednoduchých webových aplikácií.</p>
+                    </div>
+                </article>
+                <article class="timeline-item fade-in">
+                    <span class="timeline-date">2023 – 2024</span>
+                    <div>
+                        <h3>Frontend tvorca</h3>
+                        <p>Tvorba používateľských rozhraní v HTML, CSS a JavaScript s dôrazom na dostupnosť.</p>
+                    </div>
+                </article>
+                <article class="timeline-item fade-in">
+                    <span class="timeline-date">2022 – 2023</span>
+                    <div>
+                        <h3>Junior web tvorca</h3>
+                        <p>Učenie sa moderných webových technológií, verzionovanie kódu a tvorba prvých projektov.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <section id="projects" class="section">
             <h2 class="section-title">Projekty</h2>
             <div class="projects-grid">
@@ -114,33 +144,67 @@
                     <p>Moderný blog s článkami.</p>
                     <a href="#" class="project-link">Pozrieť →</a>
                 </article>
+                <article class="project-card fade-in">
+                    <img class="project-img" src="images/Gemini_Generated_Image_1cbaae5d446f0ff1.jpeg" alt="Vizualizácia osobného portfólia">
+                    <h3>Osobné portfolio</h3>
+                    <p>Moderné responzívne portfolio s tmavou a svetlou témou.</p>
+                    <a href="#home" class="project-link">Pozrieť →</a>
+                </article>
+            </div>
+        </section>
+
+        <section id="references" class="section alt">
+            <h2 class="section-title">Referencie</h2>
+            <div class="references-grid">
+                <blockquote class="reference-card fade-in">
+                    <p>„Peter pristupuje k práci zodpovedne, komunikuje jasne a výsledok pôsobí profesionálne.“</p>
+                    <footer>— Spokojný klient</footer>
+                </blockquote>
+                <blockquote class="reference-card fade-in">
+                    <p>„Stránka je rýchla, prehľadná a funguje dobre aj na mobile.“</p>
+                    <footer>— Partner na projekte</footer>
+                </blockquote>
+                <blockquote class="reference-card fade-in">
+                    <p>„Výborná spolupráca, dôraz na detail a ochota priebežne vylepšovať výsledok.“</p>
+                    <footer>— Referencia z spolupráce</footer>
+                </blockquote>
             </div>
         </section>
 
         <section id="contact" class="section alt">
             <h2 class="section-title">Kontakt</h2>
-            <form class="contact-form" id="contact-form">
+            <form class="contact-form" id="contact-form" action="mailto:kerekepe75@gmail.com" method="post" enctype="text/plain">
                 <div class="form-row">
                     <label class="sr-only" for="name">Vaše meno</label>
                     <input type="text" id="name" name="name" placeholder="Vaše meno" autocomplete="name" required>
                     <label class="sr-only" for="email">Váš email</label>
                     <input type="email" id="email" name="email" placeholder="Váš email" autocomplete="email" required>
                 </div>
+                <div class="form-row">
+                    <label class="sr-only" for="subject">Predmet</label>
+                    <input type="text" id="subject" name="subject" placeholder="Predmet správy" required>
+                    <label class="sr-only" for="phone">Telefón</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Telefón (nepovinné)" autocomplete="tel">
+                </div>
                 <label class="sr-only" for="message">Vaša správa</label>
                 <textarea id="message" name="message" placeholder="Napíš mi svoju správu…" rows="6" required></textarea>
+                <label class="consent-label">
+                    <input type="checkbox" name="consent" required>
+                    Súhlasím so spracovaním údajov na účely odpovede na tento dopyt.
+                </label>
                 <button type="submit" class="btn btn-primary">Odoslať správu</button>
                 <p id="form-status" role="status" aria-live="polite"></p>
             </form>
             <div class="socials">
                 <a href="https://github.com/kiki3075" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">GitHub</a>
                 <a href="https://www.facebook.com/peter.kerekes" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook">Facebook</a>
-                <a href="mailto:priklad@email.sk" title="Email" aria-label="Email">Email</a>
+                <a href="mailto:kerekepe75@gmail.com" title="Email" aria-label="Email">Email</a>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>© 2026 Peter Kerekeš | skuska ❤️</p>
+        <p>© 2026 Peter Kerekeš</p>
     </footer>
 
     <button id="back-to-top" class="back-to-top" aria-label="Späť na úvod stránky" title="Späť hore">

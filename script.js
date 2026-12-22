@@ -169,17 +169,22 @@ if (reduceMotion) {
     document.querySelectorAll('.fade-in').forEach((el) => el.classList.add('visible'));
 }
 
-// KONTAKTNÝ FORMULÁR
-// Pozn.: Formulár zatiaľ len simuluje odoslanie. Pre reálny príjem správ
-// napojte ho napr. na Formspree, EmailJS alebo vlastný backend.
+// KONTAKTNÝ FORMULÁR – pripraví správu pre e-mailový klient
 document.getElementById('contact-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const status = document.getElementById('form-status');
-    status.textContent = '✓ Ďakujem! Správa bola odoslaná.';
-    e.target.reset();
-    setTimeout(() => {
-        status.textContent = '';
-    }, 4000);
+    const form = new FormData(e.target);
+    const subject = encodeURIComponent(form.get('subject'));
+    const body = encodeURIComponent([
+        `Meno: ${form.get('name')}`,
+        `E-mail: ${form.get('email')}`,
+        `Telefón: ${form.get('phone') || '—'}`,
+        '',
+        form.get('message'),
+    ].join('\n'));
+
+    status.textContent = 'Otvoril sa e-mailový klient s pripravenou správou.';
+    window.location.href = `mailto:kerekepe75@gmail.com?subject=${subject}&body=${body}`;
 });
 
 // ŠÍPKA SPÄŤ HORE – zjaví sa po odscrollovaní, klikom sa vráti na úvod
